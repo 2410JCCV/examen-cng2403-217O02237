@@ -1,0 +1,29 @@
+{
+  "unidades_previas_totales": 661,
+  "ingreso_previo_total_mxn": 60605,
+  "porcentaje_demanda_alta": 50.0,
+  "conteo_demanda_alta": {
+    "0": 12,
+    "1": 12
+  },
+  "por_sucursal": [
+    {
+      "sucursal": "Norte",
+      "observaciones": 8,
+      "unidades": 220,
+      "ingreso": 20565
+    },
+    {
+      "sucursal": "Sur",
+      "observaciones": 8,
+      "unidades": 223,
+      "ingreso": 20500
+    },
+    {
+      "sucursal": "Centro",
+      "observaciones": 8,
+      "unidades": 218,
+      "ingreso": 19540
+    }
+  ]
+}
