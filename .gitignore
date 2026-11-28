@@ -1,0 +1,35 @@
+# Archivos temporales y del sistema
+*.tmp
+*.temp
+*.log
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Credenciales y configuracion local
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+secrets/
+credentials/
+
+# Entornos virtuales y cache de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Notebooks: puntos de control y copias
+.ipynb_checkpoints/
+*~checkpoint.ipynb
+
+# Anexos de trabajo que no forman parte del repositorio principal
+anexos/
+evidencias/*.tmp
+
+# Salidas auxiliares
+*.aux
+*.out

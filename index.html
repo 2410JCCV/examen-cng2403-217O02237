@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de análisis comercial</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-2: #12345c;
+      --teal: #17b6a7;
+      --sky: #58c7e8;
+      --gold: #f2b544;
+      --ink: #eaf2fb;
+      --muted: #9fb4cc;
+      --card: rgba(255, 255, 255, 0.07);
+      --line: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(23, 182, 167, 0.22), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(88, 199, 232, 0.18), transparent 30%),
+        linear-gradient(135deg, #071528 0%, var(--navy) 48%, #102a49 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .shell { width: min(1120px, 100%); }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 5px rgba(23, 182, 167, 0.14);
+    }
+    h1 {
+      margin: 12px 0 10px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+    }
+    h1 span { color: var(--teal); }
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .badge {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: right;
+    }
+    .badge strong { display: block; color: var(--ink); font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      min-height: 190px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035));
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 130px; height: 130px;
+      right: -48px; bottom: -56px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(23,182,167,0.22), transparent 70%);
+    }
+    .card:nth-child(2)::after { background: radial-gradient(circle, rgba(88,199,232,0.22), transparent 70%); }
+    .card:nth-child(3)::after { background: radial-gradient(circle, rgba(242,181,68,0.20), transparent 70%); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: rgba(23, 182, 167, 0.14);
+      color: var(--teal); font-size: 16px; font-weight: 700;
+    }
+    .card:nth-child(2) .icon { background: rgba(88, 199, 232, 0.14); color: var(--sky); }
+    .card:nth-child(3) .icon { background: rgba(242, 181, 68, 0.14); color: var(--gold); }
+    .value {
+      margin: 18px 0 4px;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .value small { font-size: 14px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .spark { display: flex; align-items: flex-end; gap: 5px; height: 30px; margin-top: 14px; opacity: 0.9; }
+    .spark i { flex: 1; border-radius: 4px 4px 1px 1px; background: linear-gradient(180deg, var(--teal), rgba(23,182,167,0.18)); }
+    .spark i:nth-child(1) { height: 35%; } .spark i:nth-child(2) { height: 55%; }
+    .spark i:nth-child(3) { height: 42%; } .spark i:nth-child(4) { height: 72%; }
+    .spark i:nth-child(5) { height: 60%; } .spark i:nth-child(6) { height: 88%; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    footer strong { color: var(--ink); }
+    @media (max-width: 760px) {
+      header { flex-direction: column; }
+      .badge { text-align: left; }
+      .grid { grid-template-columns: 1fr; }
+      body { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Inteligencia comercial · CNG2403</div>
+        <h1>Portal de <span>análisis comercial</span></h1>
+        <p class="lead">
+          Espacio de consulta para concentrar indicadores de ventas y demanda. El portal se
+          publica en un contenedor Nginx y funciona como punto de entrada para el reporte
+          histórico y el modelo de clasificación de demanda.
+        </p>
+      </div>
+      <div class="badge">
+        <strong>Examen práctico 3</strong>
+        Ingeniería en Sistemas Computacionales<br>
+        Grupo 08AS · Nginx + Docker
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Indicadores de ventas y demanda">
+      <article class="card">
+        <div class="card-top">
+          <span class="label">Unidades previas</span>
+          <span class="icon">U</span>
+        </div>
+        <div>
+          <div class="value">— <small>unidades</small></div>
+          <div class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="hint">Volumen total de unidades observado en el periodo previo.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="label">Ingreso previo</span>
+          <span class="icon">$</span>
+        </div>
+        <div>
+          <div class="value">— <small>MXN</small></div>
+          <div class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="hint">Ingreso estimado como unidades previas por precio unitario.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="label">Demanda alta</span>
+          <span class="icon">%</span>
+        </div>
+        <div>
+          <div class="value">— <small>del total</small></div>
+          <div class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="hint">Proporción de observaciones clasificadas con demanda alta.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span><strong>Portal reproducible</strong> · imagen propia de Nginx</span>
+      <span>Juan Carlos Carrillo Viveros · 217O02237</span>
+    </footer>
+  </main>
+</body>
+</html>
