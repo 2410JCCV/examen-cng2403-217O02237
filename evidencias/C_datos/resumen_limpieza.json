@@ -1,0 +1,11 @@
+{
+  "filas_antes": 26,
+  "duplicados_eliminados": 1,
+  "faltantes_eliminados": 1,
+  "filas_despues": 24,
+  "sucursales": [
+    "Centro",
+    "Norte",
+    "Sur"
+  ]
+}
